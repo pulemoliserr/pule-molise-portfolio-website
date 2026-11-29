@@ -85,7 +85,7 @@ def shell(depth, active, title, description, canonical, body, extra_head=""):
     </div>
 
     <script src="{up}js/style-switcher.js"></script>
-    {'<script src="' + up + 'cybersecurity/links.js"></script>' if active == 'cybersecurity' else ''}
+    {'<script src="' + up + active + '/links.js"></script>' if active in ('cybersecurity', 'data-science') else ''}
     <script src="{up}js/pages.js"></script>
   </body>
 </html>
@@ -288,6 +288,11 @@ def ds_card(p):
                   </div>
                 </div>
               </a>
+              <div class="card-actions">
+                <a href="{p['url']}" target="_blank" rel="noopener"><i class="fa fa-file-alt"></i>Write-up</a>
+                <a data-link-type="github" data-link-key="{p['slug']}" target="_blank" rel="noopener"><i class="fab fa-github"></i>Code</a>
+                <a data-link-type="demo" data-link-key="{p['slug']}" target="_blank" rel="noopener"><i class="fa fa-play-circle"></i>Live app</a>
+              </div>
             </div>"""
 
 
@@ -298,8 +303,9 @@ def build_data_science(ds, certs):
         section_title("Data Science Projects"),
         '          <div class="row">',
         f'            <p class="page-intro padd-15">{len(projects)} projects in machine learning, data engineering, '
-        'GenAI and business analytics. Each card opens the full write-up, with links to the live app and code, on my '
-        '<a href="https://www.datascienceportfol.io/pulemoliserr" target="_blank" rel="noopener">datascienceportfol.io</a> profile.</p>',
+        'GenAI and business analytics. Each card links to the code and, where there is one, the live app; the full '
+        'write-ups are on my <a href="https://www.datascienceportfol.io/pulemoliserr" target="_blank" rel="noopener">'
+        'datascienceportfol.io</a> profile.</p>',
         start_here(ds, projects, lambda p: (p["url"], True)),
         project_sections(ds, projects, ds_card),
         "          </div>",
@@ -433,7 +439,7 @@ def version_assets():
     instead of using an old cached copy. Rewrites only those attributes, so CRLF files keep their line endings."""
     import hashlib
     import re
-    pat = re.compile(r'((?:href|src)=")((?:\.\./)*)((?:css|js|cybersecurity)/[\w.-]+\.(?:css|js))(?:\?v=\w+)?"')
+    pat = re.compile(r'((?:href|src)=")((?:\.\./)*)((?:css|js|cybersecurity|data-science)/[\w.-]+\.(?:css|js))(?:\?v=\w+)?"')
 
     def repl(m):
         h = hashlib.sha1((ROOT / m.group(3)).read_bytes()).hexdigest()[:8]

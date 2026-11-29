@@ -910,3 +910,10 @@ h3.my-profession {
     max-width: 100%;
   }
 }
+/* Skills: evidence from real projects instead of self-rated percentages */
+.about .about-content .skills .skill-item .skill-evidence {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text-black-700);
+  margin: 0;
+}

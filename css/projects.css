@@ -825,3 +825,26 @@ html {
   font-size: 25px;
   color: var(--skin-color);
 }
+
+/* Code / live-app / write-up links under each data-science card (filled from data-science/links.js) */
+.card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  padding: 10px 4px 0;
+  font-size: 14px;
+}
+
+.card-actions a {
+  color: var(--skin-color);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.card-actions a:hover {
+  text-decoration: underline;
+}
+
+.card-actions a i {
+  margin-right: 6px;
+}
